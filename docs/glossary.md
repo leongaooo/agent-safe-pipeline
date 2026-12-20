@@ -4,6 +4,36 @@ The words a newcomer meets in the README, the quickstart, ONBOARDING and the CLI
 plain terms. Each entry links the page that defines it; when the two disagree, the linked page is
 right and this one is the bug.
 
+**`agentsafe-decision`.** On an answer the gateway relayed, the verdict that let it through:
+`ALLOW`. A refusal is the gateway's own answer and names no relayed verdict; in shadow the would-be
+verdict travels in `agentsafe-shadow-verdict` instead.
+([What each outcome means](./gateway/http-interception.md#what-each-outcome-means))
+
+**`agentsafe-dossier-id`.** The dossier the answer's decision was recorded in. It is what turns a
+response into evidence: the page it names holds the policy, the inputs and the signed decision.
+([Decision Dossiers](./decision-dossiers.md))
+
+**`agentsafe-execution`.** What became of the request: relayed, held, refused, failed or unknown.
+Every answer to a request that is not the gateway's own route carries it, so an answer without one
+did not come through the gateway.
+([Responses the gateway makes itself](./gateway/http-interception.md#responses-the-gateway-makes-itself))
+
+**`agentsafe-execution` values.** `PASSTHROUGH` relayed without enforcement (unevaluated, or in
+shadow); `FORWARDED` relayed on a claimed grant; `HELD` an `ESCALATE` waiting for a person; `FAILED`
+the provider answered and refused; `NOT_FORWARDED` stopped before sending; `INDETERMINATE` sent, or
+possibly sent, with no answer.
+([What each outcome means](./gateway/http-interception.md#what-each-outcome-means),
+[responses change](./install/hosted.md#a-tenant-that-enforces))
+
+**`agentsafe-intent-hash`.** The hash of the intent the answer belongs to, the value the decision and
+the grant are bound to. A response can therefore be matched to exactly what was asked, not to what
+the caller remembers asking. ([Execution intent](./execution-intent.md))
+
+**`agentsafe-mode`.** `SHADOW` marks an answer to a request the authority was asked about while
+nothing was enforced. A request passed through without being evaluated carries no mode, so this
+header is what separates observation from an ordinary passthrough.
+([Shadow mode](./shadow-mode.md))
+
 **`ALLOW`, `ESCALATE`, `BLOCK`.** The three verdicts. `ALLOW` means Decionis issued an execution
 grant; `ESCALATE` means a person must decide, and the action waits; `BLOCK` means nothing runs.
 ([Concepts](./concepts.md))
